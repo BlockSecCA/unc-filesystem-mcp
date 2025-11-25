@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.2",
+  "name": "unc-filesystem-mcp",
+  "version": "1.0.1",
+  "description": "Filesystem access with proper UNC path support on Windows",
+  "author": {
+    "name": "Carlos - BlockSecCA"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js",
+        "${user_config.allowed_directories}"
+      ]
+    }
+  },
+  "user_config": {
+    "allowed_directories": {
+      "title": "Allowed Directories",
+      "description": "Directories the filesystem server can access (UNC or local paths)",
+      "type": "directory",
+      "multiple": true,
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "read_file", "description": "Read file contents" },
+    { "name": "write_file", "description": "Write content to file" },
+    { "name": "edit_file", "description": "Replace text in file, returns diff" },
+    { "name": "list_directory", "description": "List directory contents" },
+    { "name": "search_files", "description": "Search for files by pattern" },
+    { "name": "get_file_info", "description": "Get file metadata" },
+    { "name": "list_allowed_directories", "description": "Show allowed paths" }
+  ],
+  "license": "MIT"
+}
